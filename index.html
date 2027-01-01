@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Matelas</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Matelas"><meta name="theme-color" content="#641226">
+<script src="stockage.js"></script>
+<style>
+@font-face{font-family:Jost;src:url(jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150d10);--ink:light-dark(#1b1215,#f6eef0);--mut:light-dark(#6c5d62,#b9a6ac);--line:light-dark(#e6dfe1,#3a2a2f);--soft:light-dark(#f7f2f3,#22161a);--wine:light-dark(#641226,#4c0c1c);--act:light-dark(#641226,#f5bcc6);--onact:light-dark(#fff,#2b0a13);--rose:#f5bcc6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Jost,"Avenir Next",Futura,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding-bottom:110px}
+section{padding:26px 20px 4px}
+h1,h2,p{margin:0}h1{font-size:34px;font-weight:400;line-height:1.05}h2{font-size:21px;font-weight:500;line-height:1.2;margin-bottom:10px}
+.mut{color:var(--mut);font-size:15px}
+.big{font-size:clamp(60px,20vw,92px);font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mid{font-size:38px;font-weight:300;line-height:1.1}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wine{background:var(--wine);color:#fff;padding:26px 20px 28px;box-shadow:0 0 0 100vmax var(--wine);clip-path:inset(0 -100vmax)}
+.wine .mut{color:#f0cdd4}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,2vw,11px);margin:22px 0 16px}
+.dots.s{grid-template-columns:repeat(15,1fr);gap:6px}
+.dots i{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px #b9788a}
+.dots i.on{box-shadow:none}
+button,input,select{font:inherit;color:inherit}
+button{min-height:46px;border:1px solid var(--line);background:none;border-radius:24px;padding:8px 18px;cursor:pointer}
+button.p{background:var(--act);color:var(--onact);border-color:transparent;font-weight:500}
+.wine button{border-color:#b9788a}.wine button.p{background:var(--rose);color:#3d0815;border-color:transparent}
+button.l{border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}.wine :focus-visible{outline-color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.sb{justify-content:space-between}
+.g{flex:1}
+.item{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+.item span:first-child{overflow-wrap:anywhere}
+.item small{display:block;color:var(--mut);font-size:14px}
+.cat{display:block;width:100%;border:0;border-radius:6px;padding:9px 0;text-align:left}
+.cat b{font-weight:400}.cat div{display:flex;justify-content:space-between;gap:10px}
+.cat u{display:block;height:10px;background:var(--soft);margin-top:5px}.cat u i{display:block;height:100%;background:var(--ink)}
+.cat[aria-pressed=true]{background:none;color:var(--act);font-weight:500}.cat[aria-pressed=true] u i{background:var(--act)}
+.note{background:var(--soft);padding:18px 20px;margin:20px 20px 0;border-radius:4px}
+label,.lab{display:block;font-size:15px;color:var(--mut);margin-top:16px}
+input,select{display:block;width:100%;min-height:48px;border:0;border-bottom:1.5px solid var(--mut);border-radius:0;background:none;padding:6px 0;font-size:19px;color:var(--ink)}
+select{background:var(--bg)}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:10px;align-items:end;margin-top:6px}
+.ch button{padding:0;border:0;min-height:48px;font-size:22px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;height:66px}
+nav button{border:0;padding:0;font-size:14px;color:var(--mut);height:60px;border-radius:0}
+nav button[aria-current=page]{color:var(--ink);font-weight:600;background:none}
+nav #add{width:54px;height:54px;border-radius:50%;background:var(--act);color:var(--onact);justify-self:center;display:grid;place-items:center}
+dialog{border:0;padding-top:max(18px,env(safe-area-inset-top,0px))!important;margin:0 auto;width:100%;max-width:620px;max-height:100%;background:var(--bg);color:var(--ink);padding:18px 20px 24px;overflow:auto}
+dialog::backdrop{background:#1b0a10b3}
+dialog .amt{font-size:52px;font-weight:300;min-height:74px;text-align:center}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));max-width:588px;margin:auto;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;min-height:52px;z-index:5}
+#toast[hidden],[hidden]{display:none!important}
+#toast button{border:0;font-weight:600;text-decoration:underline}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.steps div{border-top:4px solid var(--line);padding-top:8px;font-size:15px;line-height:1.3}.steps .ok{border-color:var(--act)}
+.err{color:var(--act);font-weight:500;margin-top:12px}
+
+:root[data-th=canard]{--wine:light-dark(#0d4a52,#08363c);--act:light-dark(#0d4a52,#a9e5dc);--rose:#a9e5dc}
+:root[data-th=violet]{--wine:light-dark(#43206b,#311650);--act:light-dark(#43206b,#dcc2ff);--rose:#dcc2ff}
+:root[data-th=corail]{--wine:light-dark(#9c2c1d,#74200f);--act:light-dark(#9c2c1d,#ffc9ba);--rose:#ffd0c2}
+:root[data-th=noir]{--wine:light-dark(#1d1b1c,#2b2829);--act:light-dark(#1d1b1c,#eadfd0);--rose:#eadfd0}
+.wine{position:relative}.wine>*{position:relative;z-index:1}
+.wine .mut{color:color-mix(in srgb,var(--rose) 70%,#fff)}
+.wine button.p{color:#1d0d12}.wine button,.dots i{--r:color-mix(in srgb,var(--rose) 50%,var(--wine))}
+.wine button:not(.p){border-color:var(--r)}.dots i{box-shadow:inset 0 0 0 1.5px var(--r)}
+.wave{position:absolute!important;z-index:0!important;inset:0 auto 0 50%;width:max(100vw,100%);margin-left:calc(max(100vw,100%)/-2);overflow:hidden;pointer-events:none}
+.wave div{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.2,.9,.25,1)}
+.wave svg{position:absolute;left:0;top:-18px;width:200%;height:20px;animation:flot 7s linear infinite}
+.wave svg+svg{animation-duration:11s;animation-direction:reverse;top:-26px;height:28px}
+.wave b{position:absolute;inset:0}
+@keyframes flot{to{transform:translateX(-50%)}}
+.hero{min-height:330px;display:flex;flex-direction:column}.hero .row{margin-top:auto}
+button{transition:transform .15s,background .2s,color .2s}button:active{transform:scale(.95)}
+.in>*{animation:entre .5s both cubic-bezier(.2,.8,.2,1)}.in>*:nth-child(2){animation-delay:.06s}.in>*:nth-child(3){animation-delay:.12s}.in>*:nth-child(n+4){animation-delay:.18s}
+@keyframes entre{from{opacity:0;transform:translateY(18px)}}
+.in .dots i.on{animation:pop .45s both;animation-delay:calc(var(--i)*22ms)}@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.15)}}
+.in .cat u i{animation:large .8s both cubic-bezier(.2,.8,.2,1);transform-origin:left}@keyframes large{from{transform:scaleX(0)}}
+dialog[open]{animation:tombe .32s cubic-bezier(.2,.9,.3,1)}@keyframes tombe{from{transform:translateY(-40px);opacity:0}}
+.jauge{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:12px 0}.jauge i{display:block;height:100%;border-radius:6px;background:var(--act);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.defis{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:4px 20px 12px;scrollbar-width:none}
+.defis>*{flex:0 0 158px;scroll-snap-align:start;scroll-margin-left:20px;border:0;border-radius:18px;background:var(--soft);padding:16px;text-align:left;min-height:176px;display:flex;flex-direction:column;gap:10px;line-height:1.25}
+.defis .fini{background:var(--act);color:var(--onact)}.defis svg{width:58px;height:58px}
+.ring circle{fill:none;stroke-width:7}.ring .a{stroke:color-mix(in srgb,currentColor 16%,transparent)}.ring .b{stroke:var(--act);stroke-linecap:round;transition:stroke-dashoffset 1s}.fini .ring .b{stroke:currentColor}
+.ring text{fill:currentColor;font-size:20px;text-anchor:middle;font-weight:500}
+.bars{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--line);margin-top:10px}
+.bars button{flex:1;min-height:0;height:100%;padding:0;border:0;border-radius:0;display:flex;align-items:flex-end;background:none}.bars button:active{transform:none}
+.bars i{display:block;width:100%;max-width:22px;margin:auto auto 0;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--act) 45%,var(--bg))}.bars [aria-pressed=true] i,.bars button:hover i{background:var(--act)}
+.in .bars i{animation:monte .7s both cubic-bezier(.2,.8,.2,1);transform-origin:bottom}@keyframes monte{from{transform:scaleY(0)}}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;text-align:center;font-size:14px;line-height:1.25}
+.badges b{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 7px;border-radius:50%;font-weight:500;font-size:17px;border:1.5px dashed var(--mut);color:var(--mut)}.badges .ok b{background:var(--act);color:var(--onact);border:0}
+.sw{width:54px;height:54px;padding:0;border-radius:50%;border:3px solid var(--bg);outline:1.5px solid var(--line)}.sw[aria-pressed=true]{outline:3px solid var(--ink);border-color:var(--bg)}
+.conf{position:fixed;z-index:20;width:12px;height:12px;border-radius:50%;pointer-events:none}
+:root{--w2:light-dark(#b02a55,#7d1c3c)}:root[data-th=canard]{--w2:light-dark(#12757a,#0d5459)}:root[data-th=violet]{--w2:light-dark(#7a3bb0,#562a7d)}:root[data-th=corail]{--w2:light-dark(#c2432a,#97301a)}:root[data-th=noir]{--w2:light-dark(#554b4d,#453c3e)}
+.wine{box-shadow:none;background:none}.wine::before{content:"";position:absolute;inset:0 auto 0 50%;width:max(100vw,100%);margin-left:calc(max(100vw,100%)/-2);background:linear-gradient(150deg,var(--wine) 20%,var(--w2))}
+.c0{--k:#ffe08a}.c1{--k:#bfe0ff}.c2{--k:#c3f0d2}.c3{--k:#ffc9b5}.c4{--k:#dfd0ff}.c5{--k:#ffc6dd}
+.defis>[class*=c]:not(.fini),.tuile,.mot{background:var(--k);color:#1d1317}.defis>:not(.fini) .ring .b{stroke:#1d1317}
+.mot{margin:22px 20px 0;padding:22px 20px 14px;border-radius:22px}.mot p{font-size:23px;line-height:1.25}.mot button{border:0;padding:6px 0;color:#1d1317;text-decoration:underline;text-underline-offset:4px}
+.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.tuile{border:0;border-radius:22px;min-height:116px;padding:16px;text-align:left;font-weight:500;font-size:19px;line-height:1.2;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.tuile svg{width:34px;height:34px}
+.note{border-radius:22px}.cat u{border-radius:6px;overflow:hidden;height:14px}.cat u i{background:var(--k);border-radius:6px}.cat[aria-pressed=true] u i{background:var(--k)}
+.cache [data-flou],.cache .num,.cache .bars i{filter:blur(9px)}.cache #dlg .num{filter:none}
+.souffle{display:grid;place-items:center;height:330px}.souffle div{width:230px;height:230px;border-radius:50%;background:linear-gradient(150deg,var(--w2),var(--wine));display:grid;place-items:center;color:#fff;font-size:24px;transform:scale(.6);transition:transform 4s ease-in-out}.souffle .gros{transform:scale(1)}.souffle .vide{transition-duration:6s}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:500;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;font-weight:300}details[open] summary::after{content:"−"}details p{padding-bottom:14px}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="app"><section style="padding-top:30vh;text-align:center"><h1>Matelas</h1><p class="mut" id="wait" style="margin-top:12px">Ouverture de ton budget…</p></section></main>
+<nav id="nav" hidden><div><button data-tab="jour">Aujourd'hui</button><button data-tab="ou">Où ça part</button><button id="add" data-act="dep" aria-label="Noter une dépense"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M4 12h16"/></svg></button><button data-tab="matelas">Matelas</button><button data-tab="plan">Mon plan</button></div></nav>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+// ---------- outils
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const eur=(n,d)=>{n=Math.round(n*100)/100;if(Object.is(n,-0))n=0;const f=d??(n%1?2:0);return n.toLocaleString('fr-FR',{minimumFractionDigits:f,maximumFractionDigits:f})+'\u00a0€'};
+const num=s=>{const t=String(s??'').replace(/[\s\u00a0\u202f€]/g,'').replace(',','.');return /^\d+(\.\d*)?$|^\.\d+$/.test(t)?Math.round(+t*100)/100:NaN};
+const nz=s=>num(s)||0;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c,12)};
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const gap=(a,b)=>Math.round((b-a)/864e5);
+const now=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)};
+const fr=(d,o)=>d.toLocaleDateString('fr-FR',o||{day:'numeric',month:'long'});
+const j=n=>n+(n>1?' jours':' jour');
+const CATS0=['Café et snack','Courses','Resto et livraison','Shopping','Transport','Beauté et santé','Sorties','Maison','Autre'];
+const PETIT=15;
+const TH={bordeaux:['Bordeaux','#641226'],canard:['Canard','#0d4a52'],violet:['Violet','#43206b'],corail:['Corail','#9c2c1d'],noir:['Noir','#1d1b1c']};
+const cats=()=>Array.isArray(P?.cats)&&P.cats.length?P.cats:CATS0;
+const perso=()=>Array.isArray(P?.perso)?P.perso:[];
+const maj=o=>pref().update(o).catch(fail);
+// ---------- calculs
+const payAt=(y,m,p)=>new Date(y,m,Math.min(p,new Date(y,m+1,0).getDate()),12);
+function per(d,p){let s=payAt(d.getFullYear(),d.getMonth(),p);if(s>d)s=payAt(d.getFullYear(),d.getMonth()-1,p);return{s,e:payAt(s.getFullYear(),s.getMonth()+1,p),k:ymd(s)}}
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const charges=p=>sum(p.charges||[],c=>c.m);
+const vivre=p=>p.revenu-charges(p)-p.epargne;
+const coutJour=p=>Math.max(1,(p.revenu-p.epargne)/30.44);
+const effet=t=>({dep:-t.m,gain:t.m,plus:-t.m,retrait:t.m,paie:(t.prevu||0)-t.m})[t.t]||0;
+const pot=tx=>Math.max(0,sum(tx,t=>({plus:t.m,paie:t.m,depart:t.m,retrait:-t.m})[t.t]||0));
+function etat(p,tx,d){const q=per(d,p.jourPaie),k=ymd(d),a=ymd(q.s),b=ymd(q.e);
+ const base=p.premier&&p.premier.fin===b?p.premier.m:vivre(p),T=tx.filter(t=>t.d>=a&&t.d<b);
+ const reste=gap(d,q.e),dispo=base+sum(T.filter(t=>t.d<k||(t.d===k&&t.t!=='dep')),effet);
+ const dep=sum(T.filter(t=>t.d===k&&t.t==='dep'),t=>t.m);
+ return{q,T,reste,part:Math.max(0,dispo/reste),dep,solde:dispo-dep,jourReste:Math.max(0,dispo/reste)-dep}}
+// ---------- état
+let rest=null,BR=null,db,uid,P=null,TX=[],okP=false,okT=false,tab='jour',cat='',off=0,draft=null,sheet=null,rech='',tt,jourSel='',entree=true;
+const TABS=['jour','ou','matelas','plan'];
+const pref=()=>db.doc('data/users/'+uid+'/profil'),txc=()=>pref().collection('tx');
+const fail=()=>toast("Pas enregistré. La mémoire du téléphone est peut-être pleine.");
+const saveTx=(id,o)=>(id?txc().doc(id):txc().doc()).set(o).catch(fail);
+function toast(m,u){const e=$('#toast');e.innerHTML='<span>'+esc(m)+'</span>'+(u?'<button>Annuler</button>':'');e.hidden=false;if(u)e.querySelector('button').onclick=()=>{u();e.hidden=true};clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
+// ---------- vues
+const dots=(n,from,len,small)=>`<div class="dots ${small?'s':''}" role="img" aria-label="${Math.floor(n)} jours couverts">`+Array.from({length:len},(_,i)=>{const f=Math.max(0,Math.min(1,n-from-i));return f>=1?`<i class="on" style="background:var(--rose);--i:${i}"></i>`:f>0?`<i style="background:linear-gradient(to top,var(--rose) ${f*100}%,transparent 0)"></i>`:'<i></i>'}).join('')+'</div>';
+const ligne=t=>{const L={gain:"Rentrée d'argent",plus:'Mis au matelas',paie:'Mis au matelas à la paie',depart:'Déjà de côté au départ',retrait:'Pris dans le matelas'};const n=t.t==='dep'?(t.n||t.c):(t.n||L[t.t]);const s=t.t==='dep'?(t.n?t.c:''):(t.n?L[t.t]:'');
+ return`<button class="item" data-edit="${esc(t.id)}"><span>${esc(n)}${s?`<small>${esc(s)}</small>`:''}</span><span class="num">${t.t==='gain'?'+ ':''}${eur(t.m)}</span></button>`};
+function vJour(){const d=now(),E=etat(P,TX,d),m=pot(TX),n=m/coutJour(P),f=Math.floor(n),bl=Math.min(Math.floor(n/30),Math.max(0,P.cible/30-1))*30;
+ const k=E.q.k,du=P.epargne>0&&!(P.premier&&P.premier.fin===ymd(E.q.e)&&P.premier.sansPaie)&&!TX.some(t=>t.t==='paie'&&t.k===k);
+ const auj=E.T.filter(t=>t.d===ymd(d)&&t.t!=='depart').sort((a,b)=>b.a-a.a);
+ const manque=(Math.floor(n)+1-n)*coutJour(P);
+ const freq={};TX.filter(t=>t.t==='dep'&&t.m<=PETIT&&t.n).forEach(t=>{const c=JSON.stringify([t.n,t.m,t.c]);(freq[c]=freq[c]||[]).push(t)});
+ const fav=Object.entries(freq).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length).slice(0,3).map(x=>x[1][0]);
+ const dem=E.reste>1?Math.max(0,E.solde/(E.reste-1)):0;
+ const pc=Math.min(100,n/P.cible*100),vague=P.visuel!=='pastilles',up=E.part>0?Math.min(100,E.dep/E.part*100):100;
+ return`<div class="wine ${vague?'hero':''}">${vague?onde(pc):''}<div class="row sb" style="flex-wrap:nowrap"><p style="font-size:20px">${P.prenom?`Coucou ${esc(P.prenom)}`:'Coucou toi'}</p><button data-act="cache" aria-pressed="${!!P.cache}" style="min-height:44px;font-size:15px">${P.cache?'Montrer':'Cacher'} les montants</button></div><p class="mut" style="margin-top:10px">Ton matelas de sécurité</p>${vague?`<p class="big" style="margin-top:8px">${cpt('jours',f,'n')}</p><p style="font-size:22px">${f>1?'jours':'jour'} d'avance</p><p class="mut" style="margin:6px 0 22px">${Math.floor(pc)} % de ton objectif</p>`:`<h1 style="margin-top:6px">${f?`${j(f)} d'avance`:'Ton premier jour d\'avance t\'attend'}</h1>${dots(n,bl,30)}`}
+ <div class="row sb"><p class="mut g" data-flou>${n>=P.cible?`Objectif atteint : ${eur(m)} de côté.`:`Encore ${eur(Math.ceil(manque*100)/100)} pour ${vague?'gagner un jour de plus':f?'remplir la prochaine pastille':'remplir la première pastille'}.`}</p><button class="p" data-act="plus">Mettre de côté</button></div></div>
+ ${du?`<div class="note"><h2>Ta paie d'abord pour toi</h2><p>Dès qu'elle est tombée, vire ${eur(P.epargne)} sur ton livret, puis confirme ici.</p><div class="row" style="margin-top:12px"><button class="p" data-act="paie">C'est viré</button></div></div>`:''}
+ ${att()}
+ <section><p>Aujourd'hui, tu peux encore dépenser</p><p class="big" style="margin:6px 0 8px">${cpt('reste',Math.max(0,E.jourReste),'e')}</p><div class="jauge" role="img" aria-label="${Math.round(up)} % du budget du jour utilisé"><i data-w="${up}" data-k="jauge"></i></div>
+ <p class="mut" data-flou>${E.solde<0?`Tu as dépassé ton budget de ${eur(-E.solde)}. Ça se répare : d'ici ta paie, dans ${j(E.reste)}, on garde l'essentiel.`:E.jourReste<0?`Tu as dépassé aujourd'hui, ce n'est pas grave.${E.reste>1?` Dès demain : ${eur(dem,0)} par jour.`:''}`:`Il te reste ${eur(E.solde,0)} pour ${j(E.reste)}, jusqu'à ta paie.`}</p>
+ ${fav.length?`<div class="row" style="margin-top:16px">${fav.map(x=>`<button data-fav="${esc(x.id)}">${esc(x.n)} ${eur(x.m)}</button>`).join('')}</div>`:''}</section>
+ ${vMot()}
+ ${P.sansDefis?'':vDefis()}
+ <section><div class="row sb"><h2 style="margin:0">Coup de pouce</h2><button class="l" data-act="aide">${envies().length?`Mes envies (${envies().length})`:'Tout voir'}</button></div>${tuiles()}</section>
+ <section><div class="row sb"><h2 style="margin:0">Noté aujourd'hui</h2><button class="l" data-act="gain">Ajouter une rentrée</button></div>${auj.length?auj.map(ligne).join(''):`<p class="mut" style="margin-top:6px">Rien pour l'instant. Même un café à 2 € compte : touche le + en bas.</p>`}</section>`}
+function att(){const w=P.attente;if(!w)return'';const r=w.le+48*36e5-Date.now(),h=Math.ceil(r/36e5);
+ return`<div class="note"><h2>${esc(w.n||'Une envie')}, ${eur(w.m)}</h2><p>${r>0?`Pause de 48 h : encore ${h} h avant de pouvoir prendre cet argent dans ton matelas.`:'Les 48 h sont passées. Tu en as toujours envie ?'}</p><div class="row" style="margin-top:12px"><button class="p" data-act="garde">Je garde mon matelas</button>${r>0?'':'<button data-act="prend">Je le prends</button>'}</div></div>`}
+function vOu(){const d0=now();let q=per(d0,P.jourPaie);for(let i=0;i<off;i++)q=per(plus(q.s,-1),P.jourPaie);
+ const a=ymd(q.s),b=ymd(q.e),T=TX.filter(t=>t.d>=a&&t.d<b),D=T.filter(t=>t.t==='dep'),tot=sum(D,t=>t.m);
+ const C=Object.entries(D.reduce((o,t)=>(o[t.c]=(o[t.c]||0)+t.m,o),{})).sort((x,y)=>y[1]-x[1]),mx=C[0]?.[1]||1;
+ const S=D.filter(t=>t.m<=PETIT),ps=sum(S,t=>t.m),deb=[a,P.debut].sort()[1],ec=gap(day(deb),off?q.e:plus(d0,1));
+ const qp=per(plus(q.s,-1),P.jourPaie),nb=off?1e3:gap(q.s,d0)+1,lim=ymd(plus(qp.s,nb)),pv=sum(TX.filter(t=>t.t==='dep'&&t.d>=ymd(qp.s)&&t.d<a&&t.d<lim),t=>t.m),df=tot-pv;
+ const comp=P.debut<=ymd(qp.s)&&pv?`<p style="margin-top:8px"><b style="font-weight:500" data-flou>${eur(Math.abs(df),0)} ${df>0?'de plus':'de moins'}</b> que le mois d'avant${off?'':', à la même date'}.</p>`:'';
+ const plusVieux=TX.some(t=>t.t!=='depart'&&t.d<a);
+ return`<section><div class="row sb"><button data-act="avant" aria-label="Mois de paie précédent" ${plusVieux?'':'disabled style="opacity:.3"'}>←</button><span>${fr(q.s,{day:'numeric',month:'short'})} au ${fr(plus(q.e,-1),{day:'numeric',month:'short'})}</span><button data-act="apres" aria-label="Mois de paie suivant" ${off?'':'disabled style="opacity:.3"'}>→</button></div>
+ <h1 style="margin-top:24px">${C.length?`${esc(C[0][0])} en tête`:'Rien de noté sur cette période'}</h1><p class="mut" style="margin-top:8px">${tot?`<span class="num">${eur(tot)}</span> dépensés, hors factures et abonnements.`:'Tes dépenses apparaîtront ici, classées par catégorie.'}</p>
+ ${comp}${D.length?barres(D,q):''}<div style="margin-top:22px">${C.map(([c,v])=>`<button class="cat c${Math.max(0,cats().indexOf(c))%6}" data-cat="${esc(c)}" aria-pressed="${cat===c}"><div><b>${esc(c)}</b><span class="num">${eur(v)}</span></div><u><i style="width:${v/mx*100}%"></i></u></button>`).join('')}</div></section>
+ ${S.length?`<div class="wine" style="margin-top:22px"><p class="mut">Tes petits achats (${PETIT} € ou moins)</p><p class="mid" data-flou style="margin:6px 0">${S.length} ${S.length>1?'fois':'fois'}, ${eur(ps)}</p><p data-flou>${ec>=7?`À ce rythme, environ ${eur(Math.round(ps/ec*365),0)} sur un an, soit ${j(Math.round(ps/ec*365/coutJour(P)))} de matelas.`:'Après une semaine de notes, tu verras ici ce que ça fait sur un an.'}</p></div>`:''}
+ ${T.length?`<section><div class="row sb"><h2 style="margin:0">${cat?esc(cat):'Tout le détail'}</h2>${cat?'<button class="l" data-act="tout">Tout voir</button>':''}</div><input id="rech" aria-label="Rechercher" placeholder="Rechercher" value="${esc(rech)}"><div id="liste">${liste(T)}</div></section>`:''}`}
+function barres(D,q){const n=gap(q.s,q.e),V=Array.from({length:n},(_,i)=>{const d=ymd(plus(q.s,i));return{d,v:sum(D.filter(t=>t.d===d&&(!cat||t.c===cat)),t=>t.m)}}),mx=Math.max(1,...V.map(x=>x.v));
+ if(!V.some(x=>x.d===jourSel))jourSel=V.reduce((a,x)=>x.v>=a.v?x:a,V[0]).d;const s=V.find(x=>x.d===jourSel);
+ return`<p class="lab" data-flou style="margin-top:22px;color:var(--ink)" id="jsel">${leg(s)}</p><div class="bars">${V.map(x=>`<button data-jour="${x.d}" data-v1="${x.v}" aria-pressed="${x.d===jourSel}" aria-label="${esc(leg(x))}"><i style="height:${x.v?Math.max(3,x.v/mx*100):0}%"></i></button>`).join('')}</div><div class="row sb mut" style="margin-top:4px"><span>${fr(q.s,{day:'numeric',month:'short'})}</span><span>${fr(plus(q.e,-1),{day:'numeric',month:'short'})}</span></div>`}
+const leg=x=>fr(day(x.d),{weekday:'long',day:'numeric',month:'long'})+' : '+eur(x.v);
+// ---------- mouvement : compteurs, vague, fête
+const vus={};
+const cpt=(k,v,f)=>`<span class="num" data-k="${k}" data-n="${v}" data-f="${f}">${f==='e'?eur(v,0):Math.round(v)}</span>`;
+const onde=pc=>{const w=(c,a)=>`<svg viewBox="0 0 800 20" preserveAspectRatio="none" style="color:color-mix(in srgb,var(--rose) ${c}%,var(--wine))"><path fill="currentColor" d="M0 ${a}C50 0 50 0 100 ${a}S150 20 200 ${a}S250 0 300 ${a}S350 20 400 ${a}S450 0 500 ${a}S550 20 600 ${a}S650 0 700 ${a}S750 20 800 ${a}V20H0Z"/></svg>`;
+ return`<div class="wave" aria-hidden="true"><div data-k="onde" data-y="${92-pc*.84}">${w(28,10)}<b style="background:color-mix(in srgb,var(--rose) 28%,var(--wine))"></b></div></div>`};
+const calme=matchMedia('(prefers-reduced-motion:reduce)');
+function anime(){document.querySelectorAll('#app [data-k]').forEach(e=>{const{k,n,y,w}=e.dataset,av=vus[k];
+ if(y!=null||w!=null){const p=v=>y!=null?e.style.transform=`translateY(${v}%)`:e.style.width=v+'%',c=+(y??w);p(av??(y!=null?100:0));e.offsetWidth;p(c);vus[k]=c;return}
+ if(n==null)return;const c=+n,a=av??0;vus[k]=c;if(a===c||calme.matches)return;const t0=performance.now(),ec=v=>e.textContent=e.dataset.f==='e'?eur(v,0):String(Math.round(v));ec(a);
+ const pas=t=>{if(!e.isConnected)return;const x=Math.min(1,Math.max(0,(t-t0)/900));ec(a+(c-a)*(1-(1-x)**3));if(x<1)requestAnimationFrame(pas)};requestAnimationFrame(pas);setTimeout(()=>ec(c),1100)})}
+function fete(m){toast(m);if(calme.matches)return;const c=['var(--rose)','var(--act)','var(--wine)','#ffd76e'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:50%;top:38%;background:${c[i%4]}`;document.body.append(e);const a=Math.random()*6.28,d=90+Math.random()*190,x=Math.cos(a)*d,y=Math.sin(a)*d-60;
+ e.animate([{transform:'scale(.3)'},{transform:`translate(${x}px,${y}px) scale(1.1)`,offset:.45,easing:'ease-in'},{transform:`translate(${x*1.2}px,${y+420}px) scale(.6)`,opacity:0}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.1,.8,.3,1)'}).onfinish=()=>e.remove()}}
+const MOTS=["Tu n'as pas à être parfaite avec l'argent. Juste un peu plus au courant qu'hier.","Un jour raté n'efface pas une semaine réussie.","Ouvrir cette appli, c'est déjà prendre soin de toi.","Deux euros de côté aujourd'hui, c'est un cadeau pour toi demain.","Ton compte en banque est un chiffre. Ce n'est pas une note.","Dire non à un achat, c'est souvent dire oui à autre chose.","Doucement, c'est une vitesse.","L'argent que tu gardes travaille pour ta tranquillité.","Tu as le droit de te faire plaisir. Et le droit de le prévoir.","Regarder ses dépenses fait moins peur que les imaginer.","Le meilleur moment pour recommencer, c'est maintenant. Sans te gronder.","Personne ne voit les petits efforts. Ton matelas, si.","Une envie qui survit à 48 heures mérite qu'on en parle.","Chaque jour d'avance est un souci de moins.","Ce mois-ci n'a pas besoin d'être parfait. Il a besoin d'être le tien.","Tu apprends quelque chose que personne ne nous apprend vraiment.","Respire. La plupart des soucis d'argent se règlent une ligne à la fois.","Ce que tu notes ne te pèse plus en tête.","Être à l'aise, c'est parfois juste savoir où on en est.","Sois fière du petit. C'est lui qui devient grand."];
+let motPlus=0;const mot=()=>MOTS[(gap(new Date(2026,0,1,12),now())+motPlus)%MOTS.length];
+const vMot=()=>`<div class="mot c${(gap(new Date(2026,0,1,12),now())+motPlus)%6}"><p id="mot">${esc(mot())}</p><button data-act="mot">Un autre mot doux</button></div>`;
+const IC={env:'M6 11h22l-2 18H8zM12 11a5 5 0 0110 0',air:'M4 12h17a4 4 0 10-4-4M4 18h23a4 4 0 11-4 4M4 24h11',dep:'M5 24l8-9 6 5 10-12M21 8h8v8',idee:'M12 25h10M13 29h8M17 4a9 9 0 00-5 16v2h10v-2a9 9 0 00-5-16'};
+const tuile=(k,i,t,a)=>`<button class="tuile c${i}" data-act="${a}"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>${t}</button>`;
+const tuiles=()=>`<div class="tuiles">${tuile('env',5,"J'ai envie d'acheter",'envie')}${tuile('air',1,"J'ai besoin de souffler",'souffle')}${tuile('dep',3,"J'ai trop dépensé",'trop')}${tuile('idee',0,'Des idées pour économiser','idees')}</div>`;
+const envies=()=>Array.isArray(P?.envies)?P.envies:[];
+function vAide(){const E=etat(P,TX,now()),W=envies();return`<section><button class="l" data-tab="jour">Retour</button><h1 style="margin-top:8px">Coup de pouce</h1><p class="mut" style="margin-top:6px">Ici, pas de jugement. Choisis ce dont tu as besoin.</p>${tuiles()}</section>
+ ${W.length?`<section><h2>Mes envies en pause</h2>${W.map(w=>{const h=Math.ceil((w.le+48*36e5-Date.now())/36e5);return`<div class="note" style="margin:12px 0 0"><div class="row sb"><b style="font-weight:500;overflow-wrap:anywhere">${esc(w.n)}</b><span class="num">${eur(w.m)}</span></div><p class="mut">${h>0?`Encore ${h} h de réflexion.`:'Les 48 h sont passées. Alors ?'}</p><div class="row" style="margin-top:10px"><button class="p" data-laisse="${esc(w.id)}">Plus envie</button><button data-achete="${esc(w.id)}">Je l'achète</button></div></div>`}).join('')}</section>`:''}
+ <section id="a-trop"><h2>Si tu as trop dépensé</h2><p>${E.solde<0?`Tu as dépassé de <span class="num">${eur(-E.solde)}</span>. C'est réparable : d'ici ta paie, dans ${j(E.reste)}, garde les courses, le transport et la santé, et reporte le reste.`:`Tu as encore <span class="num">${eur(E.solde,0)}</span> pour ${j(E.reste)}${E.reste>1?`, soit environ <span class="num">${eur(E.solde/(E.reste-1),0)}</span> par jour dès demain`:''}. Le budget s'est déjà réajusté, tu n'as rien à rattraper.`}</p></section>
+ <section id="a-idees"><h2>Des idées qui marchent</h2>${[["Les petits achats","Garde une petite somme plaisir pour la semaine et note chaque achat. Quand elle est finie, tu attends lundi. Tu n'as rien à t'interdire, juste une limite."],["Le café et les snacks","Une gourde et un café préparé chez toi trois jours par semaine suffisent à voir la différence dans « Où ça part »."],["Les abonnements","Une fois par mois, ouvre Réglages, ton nom, puis Abonnements. Si tu ne l'as pas utilisé depuis un mois, arrête-le. Tu pourras toujours revenir."],["Les courses","Mange avant d'y aller, fais une liste et compare le prix au kilo. Deux repas à base de ce qu'il y a déjà dans les placards, c'est une course de moins."],["Les achats en ligne","Supprime ta carte enregistrée des sites et coupe leurs notifications. Devoir retaper le numéro laisse le temps de réfléchir."],["Le paiement en plusieurs fois","Une seule échéance à la fois. Avant d'en prendre une, ajoute-la dans Mon plan et regarde ce qu'il te reste par jour."]].map(([t,x])=>`<details><summary>${t}</summary><p>${x}</p></details>`).join('')}</section>
+ <section><h2>Si l'argent t'angoisse vraiment</h2><p>Les Points conseil budget reçoivent tout le monde, gratuitement et en toute confidentialité, pour faire le point, parler à la banque ou étaler une dette. Une maison France services peut t'indiquer le plus proche.</p><p style="margin-top:12px">Et si le stress prend trop de place, parles-en à quelqu'un de confiance ou à ton médecin.</p></section>`}
+let sf=0;function souffle(){const el=$('#dlg');sheet=null;el.innerHTML='<div class="row sb"><h2 style="margin:0">On souffle une minute</h2><button class="l" data-act="ferme">Fermer</button></div><div class="souffle"><div id="sf">Prête ?</div></div><p class="mut" id="sft" style="text-align:center">Pose ton téléphone devant toi et suis le rond.</p>';el.showModal();
+ const me=++sf;let n=0;const un=()=>{const b=$('#sf');if(me!==sf||!b||!el.open)return;if(n>=6){b.textContent='Bravo';$('#sft').textContent='Tu peux refermer. Le reste peut attendre.';return}n++;b.classList.remove('vide');b.classList.add('gros');b.textContent='Inspire';setTimeout(()=>{if(me!==sf||!b.isConnected)return;b.classList.add('vide');b.classList.remove('gros');b.textContent='Expire';setTimeout(un,6000)},4000)};setTimeout(un,1800)}
+// ---------- défis de la semaine et badges, calculés à partir des notes
+const lundi=()=>{const d=now();return plus(d,-((d.getDay()+6)%7))};
+function defis(){const w=lundi(),d=now(),W=ymd(w),T=TX.filter(t=>t.d>=W&&t.d<=ymd(d)),dp=T.filter(t=>t.t==='dep'),deb=P.debut>W?day(P.debut):w,J=[];for(let x=deb;x<d;x=plus(x,1))J.push(ymd(x));
+ const note=new Set(dp.map(t=>t.d));
+ return[{k:'note',t:'Noter mes dépenses 5 jours',v:note.size,b:5},{k:'cote',t:'Mettre 10 € de côté en plus',v:sum(T.filter(t=>t.t==='plus'),t=>t.m),b:10,e:1},{k:'petit',t:'3 jours sans petit achat',v:J.filter(x=>!dp.some(t=>t.d===x&&t.m<=PETIT)).length,b:3},{k:'bud',t:'4 jours dans mon budget',v:J.filter(x=>note.has(x)&&etat(P,TX,day(x)).jourReste>=0).length,b:4},
+ ...perso().map(x=>({k:x.id,p:1,t:x.n,b:x.but,v:(x.coches||[]).filter(c=>c>=W).length,auj:(x.coches||[]).includes(ymd(d))}))]}
+function vDefis(){const D=defis();return`<section><div class="row sb"><h2 style="margin:0">Défis de la semaine</h2><span class="mut">${D.filter(x=>x.v>=x.b).length} sur ${D.length}</span></div><div class="defis" style="margin-top:12px">${D.map((x,i)=>{const q=Math.min(1,x.v/x.b),c=163.4,g=x.p?'button':'div';return`<${g} class="c${[2,0,4,1,3,5][i%6]} ${q>=1?'fini':''}" ${x.p?`data-coche="${esc(x.k)}" aria-pressed="${x.auj}"`:''}><svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="a" cx="30" cy="30" r="26"/><circle class="b" cx="30" cy="30" r="26" transform="rotate(-90 30 30)" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-q)}" ${q?'':'style="opacity:0"'}/>${q>=1?'<path d="M20 31l7 7 14-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>':`<text x="30" y="37">${Math.floor(x.v)}</text>`}</svg><span style="font-weight:500;overflow-wrap:anywhere">${esc(x.t)}</span><small style="font-size:14px;margin-top:auto">${x.e?`${eur(Math.min(x.v,x.b))} sur ${x.b} €`:`${Math.min(x.v,x.b)} sur ${x.b}`}${x.p?`<br>${x.auj?'Fait aujourd\'hui':'Touche pour cocher'}`:''}</small></${g}>`}).join('')}<button data-act="defi" style="background:none;border:1.5px dashed var(--mut);justify-content:center;text-align:center"><span>Créer mon défi</span></button></div></section>`}
+const badges=()=>{const m=pot(TX),n=m/coutJour(P),d=TX.filter(t=>t.t==='dep').length,v=TX.some(t=>t.t==='plus'||t.t==='paie');return[['1er','Premier versement',v],['10','Dépenses notées',d>=10],['7 j',"Une semaine d'avance",n>=7],['48 h','Une envie résistée',(P.gardes||0)>0],['50','Dépenses notées',d>=50],['500 €','De côté',m>=500],['1 mois',"D'avance",n>=30],['3 mois',"D'avance",n>=90]]};
+// ---------- personnalisation
+function vStyle(){return`<section><button class="l" data-act="retour">Retour à Mon plan</button><h1 style="margin-top:10px">Mon appli à moi</h1></section>
+ <section><h2>Ma couleur</h2><div class="row" style="gap:14px">${Object.entries(TH).map(([k,[n,c]])=>`<button class="sw" data-th1="${k}" style="background:${c}" aria-label="${n}" aria-pressed="${(P.theme||'bordeaux')===k}"></button>`).join('')}</div></section>
+ <section><h2>Mon matelas en image</h2><div class="row"><button data-vis="vague" aria-pressed="${P.visuel!=='pastilles'}">La vague qui monte</button><button data-vis="pastilles" aria-pressed="${P.visuel==='pastilles'}">Les pastilles</button></div></section>
+ <section><label for="p-nom" style="margin-top:0">Mon prénom</label><input id="p-nom" maxlength="24" autocomplete="off" value="${esc(P.prenom)}"></section>
+ <section><h2>Mes catégories</h2><p class="mut">Touche une catégorie pour la retirer. Les dépenses déjà notées la gardent.</p><div class="row" style="margin-top:12px;gap:8px">${cats().map(c=>`<button data-rmcat="${esc(c)}" aria-label="Retirer ${esc(c)}">${esc(c)} ×</button>`).join('')}</div><form id="fcat" class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="p-cat" class="g" maxlength="28" placeholder="Nouvelle catégorie" aria-label="Nouvelle catégorie" autocomplete="off"><button class="p">Ajouter</button></form></section>
+ <section><h2>Mes défis</h2><div class="row"><button data-act="togdef" aria-pressed="${!P.sansDefis}">${P.sansDefis?'Défis masqués':'Défis affichés'}</button><button data-act="defi">Créer un défi</button></div>${perso().map(x=>`<div class="item"><span>${esc(x.n)}<small>${x.but} fois par semaine</small></span><button class="l" data-rmdefi="${esc(x.id)}">Retirer</button></div>`).join('')}</section>`}
+let etapes=null;
+function bilanFete(){const a={j:Math.floor(pot(TX)/coutJour(P)),d:defis().filter(x=>x.v>=x.b).map(x=>x.k),b:badges().map(x=>x[2])},e=etapes;etapes=a;if(!e)return;
+ const b=a.b.findIndex((x,i)=>x&&!e.b[i]),d=a.d.find(x=>!e.d.includes(x));
+ if(b>=0){const B=badges()[b];fete(`Badge gagné : ${B[1].toLowerCase()} (${B[0]}) !`)}else if(d)fete('Défi réussi : '+defis().find(x=>x.k===d).t+' !');else if(a.j>e.j)fete(`Bravo : ${j(a.j)} d'avance maintenant !`)}
+function liste(T){let last='';const r=rech.toLowerCase();return T.filter(t=>t.t!=='depart'&&(!cat||t.c===cat)&&(!r||((t.n||'')+' '+(t.c||'')).toLowerCase().includes(r))).sort((a,b)=>b.d.localeCompare(a.d)||b.a-a.a).map(t=>{const h=t.d!==last?`<p class="lab">${fr(day(t.d),{weekday:'long',day:'numeric',month:'long'})}</p>`:'';last=t.d;return h+ligne(t)}).join('')||'<p class="mut" style="margin-top:12px">Aucun résultat.</p>'}
+function vMat(){const m=pot(TX),c=coutJour(P),n=m/c,but=P.cible*c,man=but-m;
+ const quand=v=>{if(m>=v)return'atteint';if(!P.epargne)return'à planifier';const x=Math.ceil((v-m)/P.epargne);return fr(new Date(now().getFullYear(),now().getMonth()+x,1,12),{month:'short',year:'numeric'})};
+ const H=TX.filter(t=>['plus','paie','retrait','depart'].includes(t.t)).sort((a,b)=>b.d.localeCompare(a.d)||b.a-a.a);
+ return`<div class="wine">${P.visuel!=='pastilles'?onde(Math.min(100,n/P.cible*100)):''}<p class="mut">Dans ton matelas</p><p class="big" style="margin-top:6px;font-size:clamp(48px,16vw,76px)">${cpt('pot',m,'e')}</p><p style="margin-top:8px">${n>=1?`Sans aucun revenu, tu tiens ${j(Math.floor(n))}.`:'Chaque journée gagnée est une journée payée d\'avance.'}</p>${P.visuel==='pastilles'?dots(n,0,P.cible,1):'<div style="height:70px"></div>'}
+ <p class="mut" data-flou>${man>0?`Encore ${eur(man,0)} pour tes ${P.cible} jours. Une journée te coûte environ ${eur(c,0)}, factures comprises.`:`Tes ${P.cible} jours sont couverts. Tu peux viser plus haut dans Mon plan.`}</p><div class="row" style="margin-top:18px"><button class="p" data-act="plus">Mettre de côté</button><button data-act="besoin" ${m>0?'':'hidden'}>J'en ai besoin</button></div></div>${att()}
+ <section><h2>Tes étapes</h2><div class="steps">${[[7,'1 semaine'],[30,'1 mois'],[60,'2 mois'],[90,'3 mois']].map(([x,l])=>`<div class="${n>=x?'ok':''}">${l}<br><span class="mut">${quand(x*c)}</span></div>`).join('')}</div>${P.epargne?`<p class="mut" style="margin-top:12px">Dates estimées avec ${eur(P.epargne)} par mois. Chaque petit ajout les avance.</p>`:''}</section>
+ <section><h2>Mes badges</h2><div class="badges">${badges().map(([a,l,ok])=>`<div class="${ok?'ok':''}"><b>${a}</b>${l}</div>`).join('')}</div></section>
+ <section><h2>Les mouvements</h2>${H.length?H.map(t=>`<button class="item" data-edit="${esc(t.id)}"><span>${esc(t.n||{plus:'Ajout',paie:'À la paie',retrait:'Retrait',depart:'Au départ'}[t.t])}<small>${fr(day(t.d))}</small></span><span class="num">${t.t==='retrait'?'−':'+'} ${eur(t.m)}</span></button>`).join(''):'<p class="mut">Ton premier versement apparaîtra ici.</p>'}</section>`}
+const S0=x=>x==null?'':String(x).replace('.',',');
+function mkDraft(){return P?{revenu:S0(P.revenu),jourPaie:String(P.jourPaie),epargne:S0(P.epargne),cible:P.cible,ch:P.charges.map(c=>({n:c.n,m:S0(c.m),abo:!!c.abo}))}:{revenu:'',jourPaie:'',epargne:'',cible:30,reste:'',deja:'',ch:[{n:'Loyer',m:''},{n:'Téléphone et internet',m:''},{n:'Transport',m:''},{n:'',m:'',abo:true}],...(BR?JSON.parse(JSON.stringify(BR)):{})}}
+function vPlan(){const D=draft||(draft=mkDraft()),ch=abo=>D.ch.map((c,i)=>!!c.abo===abo?`<div class="ch"><input id="cn${i}" data-ch="${i}" data-f="n" aria-label="Nom" placeholder="${abo?'Netflix, salle…':'Nom'}" value="${esc(c.n)}"><input id="cm${i}" data-ch="${i}" data-f="m" aria-label="Montant par mois" inputmode="decimal" placeholder="0 €" value="${esc(c.m)}"><button data-rm="${i}" aria-label="Retirer">×</button></div>`:'').join('');
+ const F=(k,l,o='')=>`<label for="f-${k}">${l}</label><input id="f-${k}" data-k="${k}" autocomplete="off" inputmode="decimal" value="${esc(D[k])}" ${o}>`;
+ return`${P?'<section><div class="row sb"><h1>Mon plan</h1><button data-act="style">Personnaliser</button></div></section>':'<div class="wine"><h1>On prépare ton budget</h1><p style="margin-top:10px">'+(BR?'Tes factures et abonnements sont déjà remplis d\'après ton relevé. Vérifie-les, puis ajoute ton jour de paie et ton argent du moment.':'Trois minutes, une seule fois. Mets une estimation si tu ne connais pas encore le chiffre exact, tout se modifie ensuite.')+'</p></div>'}
+ <section>${P?'':`<label for="f-prenom" style="margin-top:0">Ton prénom</label><input id="f-prenom" data-k="prenom" maxlength="24" autocomplete="off" value="${esc(D.prenom)}"><h2 style="margin-top:26px">Ton salaire</h2>`}${F('revenu','Salaire net par mois')}${F('jourPaie','Jour du mois où il tombe','placeholder="Par exemple 28" maxlength="2"')}</section>
+ <section><h2 style="margin-top:8px">Tes factures chaque mois</h2>${ch(false)}<button class="l" data-act="chplus">Ajouter une facture</button></section>
+ <section><h2>Tes abonnements</h2>${ch(true)}<button class="l" data-act="aboplus">Ajouter un abonnement</button><p class="mut" id="aboan"></p></section>
+ <section><h2>Ton matelas</h2>${F('epargne','À mettre de côté dès la paie')}<button class="l" data-act="conseil" id="conseil" hidden></button><p class="lab">Combien de jours d'avance tu vises</p><div class="row" style="margin-top:8px">${[30,60,90].map(x=>`<button data-cible="${x}" aria-pressed="${D.cible===x}">${x} jours</button>`).join('')}</div></section>
+ ${P?'':`<section><h2>Là, maintenant</h2>${F('reste',"Argent qu'il te reste pour vivre jusqu'à la prochaine paie, factures déjà mises à part")}${F('deja','Déjà de côté sur un livret','placeholder="0 €"')}</section>`}
+ <div class="note" id="bilan"></div><section><p class="err" id="perr" role="alert"></p><button class="p" style="width:100%" data-act="saveplan">${P?'Enregistrer':'Commencer'}</button>
+ ${P?'<p class="mut" style="margin:18px 0 0">Tes données restent uniquement dans ce téléphone. Si tu supprimes l\'appli, elles partent avec : fais une sauvegarde de temps en temps. L\'appli ne touche jamais à ta banque : les virements, c\'est toi qui les fais.</p><div class="row" style="margin-top:14px"><button data-act="sauve">Sauvegarder</button><button data-act="copie">Copier en tableau</button></div>':''}<label for="f-restaure" style="margin-top:22px">Reprendre une sauvegarde</label><input id="f-restaure" type="file" accept=".json,application/json" style="font-size:15px"></section>`}
+function live(){if(!$('#bilan'))return;const D=draft,r=nz(D.revenu),c=sum(D.ch,x=>nz(x.m)),e=nz(D.epargne),v=r-c-e,ab=sum(D.ch.filter(x=>x.abo),x=>nz(x.m));
+ $('#aboan').textContent=ab?`${eur(ab)} par mois, soit ${eur(ab*12)} par an.`:'';
+ const co=Math.max(0,Math.floor(Math.min(r*.1,(r-c)*.3)/5)*5),b=$('#conseil');b.hidden=!(co>0)||e===co||(!!BR&&e>0);b.textContent=`Pour commencer, je te conseille ${eur(co)}`;b.dataset.v=co;
+ $('#bilan').innerHTML=r?(v>=0?`<p>Chaque mois, il te reste pour vivre</p><p class="mid">${eur(v)}</p><p class="mut">soit environ ${eur(v/30.44,0)} par jour, après ${eur(c)} de factures et abonnements et ${eur(e)} de côté.</p>`:`<p class="mid">Il manque ${eur(-v)}</p><p class="mut">Factures et épargne dépassent ton salaire. Baisse l'épargne ou un abonnement.</p>`):'<p class="mut">Remplis ton salaire pour voir ce qu\'il te reste pour vivre.</p>'}
+const vInst=()=>`<div class="wine"><h1>Installe Matelas</h1><p style="margin-top:10px">Ajoute l'appli à ton écran d'accueil avant de la remplir : les données de Safari et celles de l'appli sont séparées.</p>${dots(7.5,0,30)}</div><section><h2>Dans Safari</h2><p>1. Touche Partager, le carré avec une flèche vers le haut. S'il n'est pas visible, touche d'abord les trois points.</p><p style="margin-top:12px">2. Choisis « Sur l'écran d'accueil », puis « Ajouter ».</p><p style="margin-top:12px">3. Ferme Safari et ouvre Matelas avec sa nouvelle icône.</p><button class="l" style="margin-top:16px" data-act="quandmeme">Continuer sans installer</button></section>`;
+function draw(){if(!okP||!okT)return;if(window.aInstaller&&!P){$('#app').innerHTML=vInst();return}const y=scrollY;if(!P)tab='plan';$('#nav').hidden=!P;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ const th=TH[P?.theme]?P.theme:'bordeaux';document.documentElement.dataset.th=th;document.querySelector('meta[name=theme-color]')?.setAttribute('content',TH[th][1]);
+ document.body.classList.toggle('cache',!!P?.cache);const dx=$('.defis')?.scrollLeft||0;$('#app').classList.toggle('in',entree);entree=false;
+ $('#app').innerHTML={jour:vJour,ou:vOu,matelas:vMat,plan:vPlan,style:vStyle,aide:vAide}[tab]();if(tab==='plan')live();if(dx&&$('.defis'))$('.defis').scrollLeft=dx;anime();scrollTo(0,y)}
+// une mise à jour reçue ne doit pas effacer une saisie en cours
+function sync(){if(!okP||!okT)return;if(P)bilanFete();else etapes=null;if(tab==='plan'&&draft&&$('#bilan'))return;if(/^(rech|p-nom|p-cat)$/.test(document.activeElement?.id))return;draw()}
+function go(t){tab=t;entree=true;draft=null;cat='';rech='';off=0;draw();scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch{}}
+// ---------- fiches de saisie
+const TIT={dep:'Noter une dépense',gain:"Ajouter une rentrée d'argent",plus:'Mettre de côté',paie:"C'est viré sur ton livret",retrait:'Retrait du matelas',depart:'Déjà de côté au départ',besoin:"J'en ai besoin",defi:'Créer mon défi',envie:"J'ai envie d'acheter"};
+function open(s){sheet=s;const V=s.v,ty=s.t,el=$('#dlg'),c=coutJour(P);
+ el.innerHTML=`<form id="fo" novalidate><div class="row sb"><h2 style="margin:0">${TIT[ty]}</h2><button type="button" class="l" data-act="ferme">Fermer</button></div>
+ <input class="amt" id="s-m" data-v="m" inputmode="decimal" autocomplete="off" placeholder="${ty==='defi'?'3':'0 €'}" aria-label="${ty==='defi'?'Nombre de jours par semaine':'Montant en euros'}" value="${esc(V.m)}">${ty==='defi'?'<p class="mut" style="text-align:center;margin-top:8px">jours par semaine, de 1 à 7</p>':''}
+ ${ty==='plus'?`<div class="row" style="justify-content:center;margin-top:14px">${[2,5,10,20].map(x=>`<button type="button" data-set="${x}">${x} €</button>`).join('')}</div><p class="mut" style="margin-top:12px">Fais le virement sur ton livret, puis note-le ici. Cette somme sort de ton budget du mois.</p>`:''}
+ ${ty==='dep'?`<div class="row" style="margin-top:16px;gap:8px">${[...new Set([...cats(),...(V.c?[V.c]:[])])].map(x=>`<button type="button" data-c="${esc(x)}" aria-pressed="${V.c===x}">${esc(x)}</button>`).join('')}</div>`:''}
+ ${ty==='envie'?`<p id="imp" style="min-height:3em;margin-top:12px;text-align:center"></p><p class="mut">Demande-toi : est-ce que j'en ai besoin cette semaine ? Est-ce que j'ai déjà quelque chose qui fait pareil ? Est-ce que je le voudrais encore si personne ne le voyait ?</p>`:''}${ty==='besoin'?`<p class="mut" id="imp" style="min-height:3em;margin-top:12px"></p><div class="row"><button type="button" class="g" data-w="imprevu" aria-pressed="${V.w==='imprevu'}">Un vrai imprévu</button><button type="button" class="g" data-w="envie" aria-pressed="${V.w==='envie'}">Une envie</button></div><p class="mut" style="margin-top:10px">Un imprévu (santé, panne, facture) se débloque tout de suite : ton matelas est fait pour ça. Une envie attend 48 h.</p>`:''}
+ <label for="s-n">${ty==='defi'?'Mon défi, par exemple « Apporter mon déjeuner »':ty==='envie'?"C'est quoi ?":ty==='dep'||ty==='besoin'?"C'était quoi ?".replace("C'était",ty==='dep'?"C'était":"C'est pour"):'Note'}${ty==='defi'||ty==='envie'?'':' (facultatif)'}</label><input id="s-n" data-v="n" maxlength="60" autocomplete="off" value="${esc(V.n)}">
+ ${['besoin','defi','envie'].includes(ty)?'':`<label for="s-d">Date</label><input id="s-d" data-v="d" type="date" max="${ymd(now())}" value="${esc(V.d||ymd(now()))}">`}
+ <p class="err" id="serr" role="alert"></p><div class="row" style="margin-top:14px">${s.id?'<button type="button" data-act="suppr">Supprimer</button>':''}<button class="p g">${ty==='besoin'?'Valider':ty==='envie'?'Attendre 48 h':'Enregistrer'}</button></div></form>`;
+ if(!el.open)el.showModal();imp();if(!V.m)$('#s-m').focus()}
+function imp(){if(sheet?.t==='envie'){const x=nz(sheet.v.m),b=Math.max(1,vivre(P)/30.44);$('#imp').textContent=x?`C'est environ ${x/b<1?'moins d\'une journée':j(Math.round(x/b))} de ton budget pour vivre.`:'Écris le prix pour voir ce que ça représente.';return}if(sheet?.t!=='besoin')return;const m=pot(TX),c=coutJour(P),x=nz(sheet.v.m);$('#imp').textContent=x?`Ton matelas passera de ${j(Math.floor(m/c))} à ${j(Math.floor(Math.max(0,m-x)/c))} d'avance.`:`Tu as ${eur(m)} dans ton matelas.`}
+function close(){sheet=null;$('#dlg').close()}
+$('#dlg').addEventListener('close',()=>{sheet=null});
+$('#dlg').addEventListener('submit',e=>{e.preventDefault();const{t,id,v}=sheet,m=num(v.m),er=x=>$('#serr').textContent=x;
+ if(t==='defi'){const n=(v.n||'').trim();if(!Number.isInteger(m)||m<1||m>7)return er('Choisis un nombre de jours entre 1 et 7.');if(!n)return er('Donne un nom à ton défi.');close();maj({perso:[...perso(),{id:'d'+Date.now(),n,but:m,coches:[]}]});return toast('Défi créé. Touche sa carte pour cocher un jour.')}
+ if(!(m>0))return er('Écris un montant, par exemple 2,50.');
+ if(t==='envie'){const n=(v.n||'').trim();if(!n)return er('Écris ce que c\'est.');close();maj({envies:[...envies(),{id:'e'+Date.now(),n,m,le:Date.now()}]});return toast('En pause. Retrouve-la dans Coup de pouce dans 48 h.')}
+ if(t==='dep'&&!v.c)return er('Choisis une catégorie.');
+ const n=(v.n||'').trim(),d=v.d||ymd(now());if(d>ymd(now()))return er('La date est dans le futur.');
+ const old=TX.find(x=>x.id===id),P0=pot(TX.filter(x=>x.id!==id));
+ if((t==='besoin'||t==='retrait')&&m>P0)return er(`Il n'y a que ${eur(P0)} dans ton matelas.`);
+ if(t==='besoin'){if(!v.w)return er('Choisis : imprévu ou envie.');
+  if(v.w==='envie'){if(P.attente)return er('Une envie est déjà en pause. Décide pour elle d\'abord.');pref().update({attente:{m,n,le:Date.now()}}).catch(fail);close();return toast('En pause pour 48 h. Ton matelas ne bouge pas.')}
+  saveTx(null,{t:'retrait',m,n,d,a:Date.now()});close();return toast(`${eur(m)} ajoutés à ton budget. Note la dépense une fois payée.`)}
+ const o={t,m,n,d,a:old?.a||Date.now()};if(t==='dep')o.c=v.c;if(t==='paie'){o.k=old?.k||per(now(),P.jourPaie).k;o.prevu=old?.prevu??P.epargne}
+ const av=Math.floor(pot(TX)/coutJour(P));$('#toast').hidden=true;saveTx(id,o);close();
+ if(t==='plus'||t==='paie'){const ap=Math.floor((P0+m)/coutJour(P));if(ap<=av&&$('#toast').hidden)toast('Bravo, ton matelas monte.')}else setTimeout(()=>{if($('#toast').hidden)toast('Enregistré.')},60)});
+// ---------- plan
+async function savePlan(b){const D=draft,er=x=>{$('#perr').textContent=x},r=num(D.revenu),jp=+D.jourPaie,e=D.epargne.trim()?num(D.epargne):0;
+ if(!(r>0))return er('Indique ton salaire net, même approximatif.');
+ if(!(Number.isInteger(jp)&&jp>=1&&jp<=31))return er('Le jour de paie est un nombre entre 1 et 31.');
+ if(isNaN(e)||D.ch.some(c=>c.m.trim()&&isNaN(num(c.m))))return er('Un montant n\'est pas lisible. Écris-le comme 45 ou 12,99.');
+ const ch=D.ch.filter(c=>nz(c.m)>0).map(c=>({n:c.n.trim()||(c.abo?'Abonnement':'Facture'),m:num(c.m),abo:!!c.abo}));
+ const np={...(P||{}),revenu:r,jourPaie:jp,epargne:e,cible:D.cible,charges:ch};
+ if(vivre(np)<0)return er('Factures et épargne dépassent ton salaire.');
+ let first=null;
+ if(!P){const d=now(),q=per(d,jp),paye=q.k===ymd(d);if((D.reste.trim()&&isNaN(num(D.reste)))||(D.deja.trim()&&isNaN(num(D.deja))))return er('Un montant n\'est pas lisible. Écris-le comme 45 ou 12,99.');
+  np.debut=ymd(d);np.prenom=(D.prenom||'').trim();if(D.reste.trim()||!paye)np.premier={fin:ymd(q.e),m:D.reste.trim()?num(D.reste):Math.round(vivre(np)*gap(d,q.e)/gap(q.s,q.e)),sansPaie:true};first=nz(D.deja)}
+ else if(P.premier&&P.jourPaie!==jp){const d=now(),o=per(d,P.jourPaie);if(P.premier.fin===ymd(o.e))np.premier={...P.premier,fin:ymd(per(d,jp).e)}}
+ b.disabled=true;try{if(first)await txc().doc('depart').set({t:'depart',m:first,n:'',d:np.debut,a:Date.now()});await pref().set(np);P=np;go('jour');toast('Ton plan est enregistré.')}catch{er("Pas enregistré. La mémoire du téléphone est peut-être pleine.")}b.disabled=false}
+// ---------- événements
+const neuf=(t,v={})=>open({t,v:{m:'',n:'',d:'',c:'',...v}});
+const A={sauve:()=>sauvegarde.exporter().then(()=>toast('Sauvegarde prête. Garde-la dans Fichiers ou iCloud.'),e=>{if(e.name!=='AbortError')toast('La sauvegarde n\'a pas marché.')}),remet(){const o=rest;rest=null;$('#dlg').close();etapes=null;sauvegarde.remettre(o);go('jour');toast('Sauvegarde reprise.')},quandmeme(){window.aInstaller=false;draw()},
+ dep:()=>neuf('dep'),gain:()=>neuf('gain'),plus:()=>neuf('plus'),besoin:()=>neuf('besoin'),paie:()=>neuf('paie',{m:S0(P.epargne)}),ferme:close,
+ suppr(){const o=TX.find(t=>t.id===sheet.id);if(!o)return close();const{id,...r}=o;if(['plus','paie','depart'].includes(o.t)&&0>sum(TX.filter(t=>t.id!==id),t=>({plus:t.m,paie:t.m,depart:t.m,retrait:-t.m})[t.t]||0))return $('#serr').textContent='Impossible : tu as déjà retiré cet argent du matelas.';close();txc().doc(id).delete().catch(fail);toast('Supprimé.',()=>saveTx(id,r))},
+ style(){go('style')},aide(){go('aide')},envie:()=>neuf('envie'),souffle,cache(){maj({cache:!P.cache})},mot(){motPlus++;const o=$('.mot');o.outerHTML=vMot()},
+ trop(){if(tab!=='aide')go('aide');$('#a-trop').scrollIntoView({behavior:'smooth'})},idees(){if(tab!=='aide')go('aide');$('#a-idees').scrollIntoView({behavior:'smooth'})},retour(){go('plan')},togdef(){maj({sansDefis:!P.sansDefis})},defi:()=>neuf('defi',{m:'3'}),
+ garde(){maj({attente:null,gardes:(P.gardes||0)+1});toast('Bien joué, ton matelas reste entier.')},
+ prend(){const w=P.attente,m=Math.min(w.m,pot(TX));if(m>0)saveTx(null,{t:'retrait',m,n:w.n,d:ymd(now()),a:Date.now()});pref().update({attente:null}).catch(fail);toast(`${eur(m)} ajoutés à ton budget.`)},
+ avant(){off++;cat='';draw()},apres(){off=Math.max(0,off-1);cat='';draw()},tout(){cat='';draw()},
+ chplus(){draft.ch.push({n:'',m:''});draw();$('#cn'+(draft.ch.length-1)).focus()},aboplus(){draft.ch.push({n:'',m:'',abo:true});draw();$('#cn'+(draft.ch.length-1)).focus()},
+ conseil(b){draft.epargne=S0(b.dataset.v);$('#f-epargne').value=draft.epargne;live()},saveplan:savePlan,
+ copie(){const s=['Date;Type;Montant;Catégorie;Note',...TX.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(t=>[t.d,t.t,S0(t.m),t.c||'',(t.n||'').replace(/;/g,',')].join(';'))].join('\n');navigator.clipboard.writeText(s).then(()=>toast('Copié. Tu peux le coller dans Notes ou un tableur.'),()=>toast('La copie a été refusée par le téléphone.'))}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.tab)go(D.tab);else if(D.act)A[D.act](b);
+ else if(D.edit){const t=TX.find(x=>x.id===D.edit);if(t)open({t:t.t,id:t.id,v:{m:S0(t.m),n:t.n||'',d:t.d,c:t.c||''}})}
+ else if(D.fav){const{n,m,c}=TX.find(x=>x.id===D.fav);const r=txc().doc();r.set({t:'dep',m:+m,n,c,d:ymd(now()),a:Date.now()}).catch(fail);toast(`${n}, ${eur(+m)} noté.`,()=>r.delete().catch(fail))}
+ else if(D.laisse||D.achete){const id=D.laisse||D.achete,w=envies().find(x=>x.id===id);if(!w)return;const o={envies:envies().filter(x=>x.id!==id)};
+  if(D.laisse){maj({...o,gardes:(P.gardes||0)+1});neuf('plus',{m:S0(w.m),n:'Envie résistée : '+w.n.slice(0,40)})}else{maj(o);neuf('dep',{m:S0(w.m),n:w.n})}}
+ else if(D.jour){jourSel=D.jour;document.querySelectorAll('[data-jour]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#jsel').textContent=leg({d:D.jour,v:+D.v1})}
+ else if(D.th1)maj({theme:D.th1});else if(D.vis)maj({visuel:D.vis});
+ else if(D.rmcat){const c=cats();if(c.length<2)return toast('Garde au moins une catégorie.');maj({cats:c.filter(x=>x!==D.rmcat)});toast('Catégorie retirée.',()=>maj({cats:c}))}
+ else if(D.rmdefi){const p=perso();maj({perso:p.filter(x=>x.id!==D.rmdefi)});toast('Défi retiré.',()=>maj({perso:p}))}
+ else if(D.coche){const k=ymd(now());maj({perso:perso().map(x=>{if(x.id!==D.coche)return x;const c=x.coches||[];return{...x,coches:c.includes(k)?c.filter(y=>y!==k):[...c,k].slice(-60)}})})}
+ else if(D.cat){cat=cat===D.cat?'':D.cat;draw()}
+ else if(D.rm){draft.ch.splice(+D.rm,1);draw()}
+ else if(D.cible){draft.cible=+D.cible;document.querySelectorAll('[data-cible]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else if(D.set){sheet.v.m=D.set;$('#s-m').value=D.set}
+ else if(D.c||D.w){const k=D.c?'c':'w';sheet.v[k]=D[k];document.querySelectorAll(`[data-${k}]`).forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+document.addEventListener('change',e=>{if(e.target.id==='p-nom')maj({prenom:e.target.value.trim()})});
+document.addEventListener('submit',e=>{if(e.target.id!=='fcat')return;e.preventDefault();const i=$('#p-cat'),v=i.value.trim();if(!v)return;if(cats().some(c=>c.toLowerCase()===v.toLowerCase()))return toast('Cette catégorie existe déjà.');i.value='';i.blur();maj({cats:[...cats(),v]})});
+document.addEventListener('change',async e=>{if(e.target.id!=='f-restaure'||!e.target.files[0])return;const f=e.target.files[0];e.target.value='';
+ try{rest=await sauvegarde.lire(f)}catch{return toast('Ce fichier n\'est pas une sauvegarde de Matelas.')}
+ if(!P)return A.remet();$('#dlg').innerHTML='<h2>Remplacer tes données ?</h2><p>La sauvegarde va remplacer tout ce qui est dans l\'appli maintenant.</p><div class="row" style="margin-top:18px"><button class="p" data-act="remet">Remplacer</button><button data-act="ferme">Annuler</button></div>';$('#dlg').showModal()});
+document.addEventListener('input',e=>{const t=e.target,D=t.dataset;if(D.k){draft[D.k]=t.value;live()}else if(D.ch){draft.ch[D.ch][D.f]=t.value;live()}else if(D.v&&sheet){sheet.v[D.v]=t.value;imp()}
+ else if(t.id==='rech'){rech=t.value;let q=per(now(),P.jourPaie);for(let i=0;i<off;i++)q=per(plus(q.s,-1),P.jourPaie);$('#liste').innerHTML=liste(TX.filter(x=>x.d>=ymd(q.s)&&x.d<ymd(q.e)))}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(P&&TABS.includes(h)&&h!==tab)go(h)});
+let vu=ymd(now());document.addEventListener('visibilitychange',()=>{if(!document.hidden){vu=ymd(now());sync()}});setInterval(()=>{if(ymd(now())!==vu){vu=ymd(now());sync()}},60000);
+// ---------- démarrage
+const h=window.claude?.hot;h?.snapshot?.(()=>({tab,draft,sheet}));
+async function start(d){if(TABS.includes(d?.tab))tab=d.tab;else if(TABS.includes(location.hash.slice(1)))tab=location.hash.slice(1);
+ if(d?.draft)draft=d.draft;let re=d?.sheet;
+ const msg=m=>{const w=$('#wait');if(w)w.textContent=m};let tm=setTimeout(()=>msg('La connexion est lente, encore un instant…'),10000);
+ const ko=()=>{clearTimeout(tm);if($('#wait'))msg("Impossible de lire tes données. Vérifie que la navigation privée est désactivée, puis rouvre l'appli.");else toast('Connexion perdue. Ferme puis rouvre la page.')};
+ try{const[a,u]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);db=a;uid=await u?.id();if(!db||!uid)return ko();
+  // brouillon de plan préparé à l'avance, utilisé seulement avant la première configuration
+  try{const b=await Promise.race([db.doc('data/users/'+uid+'/brouillon').get(),new Promise(x=>setTimeout(x,5000))]);if(b?.exists)BR=b.data()}catch{}
+  const pret=()=>{if(okP&&okT){clearTimeout(tm);if(re&&P){const s=re;re=null;draw();open(s)}else sync()}};
+  pref().onSnapshot(s=>{if(!s.exists&&s.metadata.fromCache)return;P=s.exists?s.data():null;okP=true;pret()},ko);
+  txc().onSnapshot(s=>{if(s.empty&&s.metadata.fromCache&&!okT)return;TX=s.docs.map(x=>({...x.data(),id:x.id}));okT=true;pret()},ko);
+ }catch{ko()}}
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script></body></html>
